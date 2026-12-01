@@ -151,8 +151,8 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 107,
         color: '#10b981',
         particleColor: '#6ee7b7',
-        getRateNorm: (m, v) =>
-          Math.max(0.15, (m.photosynthesisFlux / 120) * (0.65 + (v.reforestationEffort + v.grasslandCover) / 220)),
+        getRateNorm: (_m, v) =>
+          Math.max(0.12, (v.reforestationEffort * 0.78 + v.grasslandCover * 0.48) / 85 - v.deforestationRate / 125),
         getRateText: (m) => `${m.photosynthesisFlux.toFixed(0)} GtC/yr`,
       },
       {
@@ -170,7 +170,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         color: '#22c55e',
         particleColor: '#bbf7d0',
         getRateNorm: (m, v) =>
-          Math.max(0.18, (m.photosynthesisFlux / 135) * (0.6 + v.grasslandCover / 180)),
+          Math.max(0.15, (m.photosynthesisFlux / 115) * (0.48 + v.grasslandCover / 135)),
         getRateText: (m) => `${m.terrestrialBiomassC.toFixed(0)} GtC pool`,
       },
       {
@@ -187,7 +187,8 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 348,
         color: '#84cc16',
         particleColor: '#bef264',
-        getRateNorm: (_m, v) => 0.18 + (v.reforestationEffort * 0.5 + v.grasslandCover * 0.5) / 100,
+        getRateNorm: (_m, v) =>
+          Math.max(0.14, 0.12 + (v.reforestationEffort * 0.45 + v.grasslandCover * 0.55) / 72),
         getRateText: (m) => `${m.soilOrganicC.toFixed(0)} GtC pool`,
       },
       {
@@ -204,7 +205,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 191,
         color: '#f59e0b',
         particleColor: '#fde68a',
-        getRateNorm: (_m, v) => 0.28 + (v.deforestationRate / 100) * 1.15,
+        getRateNorm: (_m, v) => Math.max(0.2, 0.24 + (v.deforestationRate / 100) * 1.3),
         getRateText: (_m, v) => `Clearing ${v.deforestationRate}%`,
       },
       {
@@ -221,7 +222,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 185,
         color: '#ef4444',
         particleColor: '#fca5a5',
-        getRateNorm: (_m, v) => (v.fossilFuelEmissions / 14) * 1.1,
+        getRateNorm: (_m, v) => (v.fossilFuelEmissions / 12.5) * 1.15,
         getRateText: (_m, v) => `${v.fossilFuelEmissions.toFixed(1)} GtC/yr`,
       },
       {
@@ -239,7 +240,8 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         color: '#0ea5e9',
         particleColor: '#7dd3fc',
         bidirectional: true,
-        getRateNorm: (m, v) => Math.max(0.18, Math.abs(m.oceanCarbonUptake) / 3.2 + v.fossilFuelEmissions / 30),
+        getRateNorm: (m, v) =>
+          Math.max(0.14, Math.abs(m.oceanCarbonUptake) / 2.8 + v.fossilFuelEmissions / 20),
         getRateText: (m) => `${m.oceanCarbonUptake.toFixed(1)} GtC/yr`,
       },
     ],
@@ -351,7 +353,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 124,
         color: '#10b981',
         particleColor: '#6ee7b7',
-        getRateNorm: (m, v) => 0.2 + (v.legumeCoverCrops / 100) * 0.95 + m.nFixationFlux / 350,
+        getRateNorm: (_m, v) => Math.max(0.12, 0.14 + (v.legumeCoverCrops / 100) * 1.35),
         getRateText: (m) => `${m.nFixationFlux.toFixed(0)} MtN/yr`,
       },
       {
@@ -368,7 +370,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 360,
         color: '#059669',
         particleColor: '#a7f3d0',
-        getRateNorm: (_m, v) => 0.15 + (v.syntheticFertilizer / 155) + (v.livestockDensity / 220),
+        getRateNorm: (_m, v) => Math.max(0.15, 0.12 + v.syntheticFertilizer / 140 + v.livestockDensity / 150),
         getRateText: (m) => `${m.soilNitrate.toFixed(0)} mg/kg`,
       },
       {
@@ -385,7 +387,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 360,
         color: '#14b8a6',
         particleColor: '#99f6e4',
-        getRateNorm: (_m, v) => 0.25 + (v.legumeCoverCrops / 160) + (v.livestockDensity / 150),
+        getRateNorm: (_m, v) => Math.max(0.18, 0.18 + v.legumeCoverCrops / 130 + v.livestockDensity / 120),
         getRateText: (_m, v) => `Livestock ${v.livestockDensity}%`,
       },
       {
@@ -402,7 +404,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 450,
         color: '#34d399',
         particleColor: '#d1fae5',
-        getRateNorm: (m, v) => 0.15 + v.syntheticFertilizer / 170 + v.livestockDensity / 220 + m.aquaticNitrateLoad / 24,
+        getRateNorm: (_m, v) => Math.max(0.12, 0.08 + v.syntheticFertilizer / 145 + v.livestockDensity / 160),
         getRateText: (m) => `${m.aquaticNitrateLoad.toFixed(1)} mg/L`,
       },
       {
@@ -419,7 +421,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 145,
         color: '#0d9488',
         particleColor: '#5eead4',
-        getRateNorm: (m, v) => (v.wetlandBuffer / 100) * (0.45 + m.denitrificationFlux / 140),
+        getRateNorm: (m, v) => (v.wetlandBuffer / 100) * (0.45 + m.denitrificationFlux / 120),
         getRateText: (m) => `${m.denitrificationFlux.toFixed(0)} MtN/yr`,
       },
       {
@@ -437,7 +439,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         color: '#f59e0b',
         particleColor: '#fde68a',
         getRateNorm: (m, v) =>
-          Math.max(0.08, (m.aquaticNitrateLoad / 8.5) * (1.2 - (v.wetlandBuffer / 100) * 0.45)),
+          Math.max(0.06, (m.aquaticNitrateLoad / 6.5) * (1.3 - (v.wetlandBuffer / 100) * 0.55)),
         getRateText: (m) => `${m.aquaticNitrateLoad.toFixed(1)} mg/L`,
       },
     ],
@@ -535,7 +537,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 101,
         color: '#a855f7',
         particleColor: '#e9d5ff',
-        getRateNorm: (_m, v) => 0.12 + (v.phosphateMining / 38),
+        getRateNorm: (_m, v) => 0.1 + (v.phosphateMining / 32) * 1.25,
         getRateText: (m) => `${m.pWeatheringAndMiningFlux.toFixed(1)} MtP/yr`,
       },
       {
@@ -552,7 +554,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 101,
         color: '#10b981',
         particleColor: '#6ee7b7',
-        getRateNorm: (_m, v) => 0.35 + (v.erosionControl / 180) + (100 - v.deforestationRate) / 220,
+        getRateNorm: (_m, v) => Math.max(0.15, 0.22 + (v.erosionControl / 120) + (100 - v.deforestationRate) / 145),
         getRateText: () => 'DNA / ATP / Bones',
       },
       {
@@ -569,7 +571,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 315,
         color: '#d946ef',
         particleColor: '#f5d0fe',
-        getRateNorm: (_m, v) => 0.3 + v.deforestationRate / 220 + v.phosphateMining / 90,
+        getRateNorm: (_m, v) => 0.24 + v.deforestationRate / 140 + v.phosphateMining / 70,
         getRateText: () => 'Recycles PO₄³⁻',
       },
       {
@@ -586,8 +588,8 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 393,
         color: '#c084fc',
         particleColor: '#f3e8ff',
-        getRateNorm: (m, v) =>
-          Math.max(0.1, (m.pRunoffFlux / 11) + (v.wastewaterPhosphates / 200) + ((100 - v.erosionControl) / 180)),
+        getRateNorm: (_m, v) =>
+          Math.max(0.08, v.wastewaterPhosphates / 75 + (100 - v.erosionControl) / 95 + v.deforestationRate / 140),
         getRateText: (m) => `${m.reactivePhosphate.toFixed(0)} ug/L`,
       },
       {
@@ -604,7 +606,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 377,
         color: '#7c3aed',
         particleColor: '#d8b4fe',
-        getRateNorm: (m) => 0.15 + m.pRunoffFlux / 12,
+        getRateNorm: (m) => Math.max(0.12, 0.12 + m.pRunoffFlux / 8.5),
         getRateText: (m) => `${m.sedimentPhosphatePool.toFixed(0)} MtP`,
       },
       {
@@ -719,7 +721,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 140,
         color: '#38bdf8',
         particleColor: '#e0f2fe',
-        getRateNorm: (m, v) => 0.35 + Math.max(0, (v.solarForcing + 1) / 4.2) * 0.7 + (m.evaporationFlux - 750) / 450,
+        getRateNorm: (_m, v) => Math.max(0.15, 0.22 + Math.max(0, (v.solarForcing + 0.8) / 3.4) * 1.15),
         getRateText: (m) => `${m.evaporationFlux.toFixed(0)} mm/yr`,
       },
       {
@@ -736,7 +738,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 107,
         color: '#0ea5e9',
         particleColor: '#bae6fd',
-        getRateNorm: (m) => 0.3 + (m.precipitationRate - 700) / 550,
+        getRateNorm: (m) => Math.max(0.18, 0.24 + (m.precipitationRate - 700) / 420),
         getRateText: (m) => `${m.precipitationRate.toFixed(0)} mm/yr`,
       },
       {
@@ -753,7 +755,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 197,
         color: '#2dd4bf',
         particleColor: '#99f6e4',
-        getRateNorm: (m, v) => 0.2 + (m.transpirationFlux / 550) * (0.45 + v.reforestationEffort / 140),
+        getRateNorm: (_m, v) => Math.max(0.1, (v.reforestationEffort / 100) * (1.2 + Math.max(0, v.solarForcing) / 8)),
         getRateText: (m) => `${m.transpirationFlux.toFixed(0)} mm/yr`,
       },
       {
@@ -770,7 +772,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 258,
         color: '#0284c7',
         particleColor: '#7dd3fc',
-        getRateNorm: (m, v) => 0.25 + (v.imperviousSurface / 100) * 0.95 + (m.surfaceRunoff - 350) / 600,
+        getRateNorm: (_m, v) => Math.max(0.15, 0.16 + (v.imperviousSurface / 75) * 1.25),
         getRateText: (m) => `${m.surfaceRunoff.toFixed(0)} mm/yr`,
       },
       {
@@ -787,7 +789,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 388,
         color: '#0369a1',
         particleColor: '#38bdf8',
-        getRateNorm: (_m, v) => Math.max(0.08, (1 - v.imperviousSurface / 105) * (0.85 + v.reforestationEffort / 200)),
+        getRateNorm: (_m, v) => Math.max(0.05, (1 - v.imperviousSurface / 102) * (0.65 + v.reforestationEffort / 140)),
         getRateText: (m) => `${m.infiltrationFlux.toFixed(0)} mm/yr`,
       },
       {
@@ -804,7 +806,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 461,
         color: '#0891b2',
         particleColor: '#67e8f9',
-        getRateNorm: (m, v) => Math.max(0.1, (m.groundwaterTable / 100) * (1.05 - v.groundwaterExtraction / 180)),
+        getRateNorm: (m, v) => Math.max(0.05, (m.groundwaterTable / 100) * (1.25 - v.groundwaterExtraction / 120)),
         getRateText: (m) => `Table ${m.groundwaterTable.toFixed(0)}%`,
       },
     ],
@@ -902,7 +904,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 185,
         color: '#ef4444',
         particleColor: '#fca5a5',
-        getRateNorm: (_m, v) => (v.fossilFuelEmissions / 13) * 1.1,
+        getRateNorm: (_m, v) => (v.fossilFuelEmissions / 11.5) * 1.25,
         getRateText: (m) => `${m.atmosphericCO2.toFixed(0)} ppm`,
       },
       {
@@ -919,7 +921,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 79,
         color: '#0ea5e9',
         particleColor: '#bae6fd',
-        getRateNorm: (m) => 0.18 + Math.max(0, m.globalTempAnomaly) / 2.2,
+        getRateNorm: (m, v) => Math.max(0.12, 0.14 + Math.max(0, m.globalTempAnomaly) / 1.8 + Math.max(0, v.solarForcing) / 3.5),
         getRateText: (m) => `Snow ${m.snowpackVolume.toFixed(0)}%`,
       },
       {
@@ -936,8 +938,8 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 427,
         color: '#a855f7',
         particleColor: '#e9d5ff',
-        getRateNorm: (m, v) =>
-          Math.max(0.12, (m.algalBloomIndex / 65) + (v.syntheticFertilizer / 300) + (v.phosphateMining / 80)),
+        getRateNorm: (_m, v) =>
+          Math.max(0.1, v.syntheticFertilizer / 130 + v.phosphateMining / 34 + v.wastewaterPhosphates / 85),
         getRateText: (m) => `Bloom ${m.algalBloomIndex.toFixed(0)}/100`,
       },
       {
@@ -954,7 +956,7 @@ export const MODULE_MAP_CONFIGS: Record<LearningModuleId, ModuleMapConfig> = {
         labelY: 157,
         color: '#f59e0b',
         particleColor: '#fde68a',
-        getRateNorm: (m, v) => Math.max(0.15, Math.abs(m.oceanCarbonUptake) / 3.2 + v.fossilFuelEmissions / 35),
+        getRateNorm: (m, v) => Math.max(0.12, Math.abs(m.oceanCarbonUptake) / 2.8 + v.fossilFuelEmissions / 22),
         getRateText: (m) => `pH ${m.oceanPH.toFixed(2)}`,
       },
     ],

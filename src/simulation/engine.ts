@@ -920,38 +920,36 @@ export function simulateTimeSeries(
     const year = i * stepYears;
 
     // 1. Carbon Cycle (Forests + Prairie Grasses + Factories)
+    const forestDelta = (vars.reforestationEffort - 60) / 100;
+    const grassDelta = (vars.grasslandCover - 75) / 100;
+    const clearDelta = (vars.deforestationRate - 4) / 100;
     const vegetationSinkFactor = clamp(
-      1 -
-        vars.deforestationRate / 135 +
-        vars.reforestationEffort / 165 +
-        vars.grasslandCover / 260,
-      0.32,
-      1.55
+      1.0 + forestDelta * 0.28 + grassDelta * 0.18 - clearDelta * 0.36,
+      0.38,
+      1.42
     );
-    const co2Fertilization = 1 + 0.18 * Math.log(Math.max(co2 / 285, 0.8));
-    const photosynthesisFlux = 114 * vegetationSinkFactor * co2Fertilization;
+    const co2Fertilization = 1 + 0.14 * Math.log(Math.max(co2 / 285, 0.8));
+    const photosynthesisFlux = 120.0 * vegetationSinkFactor * co2Fertilization;
 
-    const landUseEmission = (vars.deforestationRate / 100) * 3.4;
+    const landUseEmission = (vars.deforestationRate / 100) * 5.2;
     const baseTemp =
-      vars.solarForcing + 5.35 * Math.log(Math.max(co2, 180) / 285) * 0.42;
+      vars.solarForcing + 5.35 * Math.log(Math.max(co2, 180) / 285) * 0.45;
 
     const oceanCarbonUptake = clamp(
-      (co2 - 280) * 0.036 * (1 - Math.max(0, baseTemp) * 0.05),
+      (co2 - 280) * 0.032 * (1 - Math.max(0, baseTemp) * 0.05),
       -1.5,
       6.5
     );
 
     const respirationFlux =
-      115.0 * (biomassC / 560) * (1 + Math.max(-0.2, baseTemp) * 0.045);
+      119.5 * (biomassC / 560) * (1 + Math.max(-0.2, baseTemp) * 0.045);
 
     const netCarbonFlux =
       vars.fossilFuelEmissions +
       landUseEmission +
-      respirationFlux -
-      photosynthesisFlux -
+      (respirationFlux - photosynthesisFlux) * 0.32 -
       oceanCarbonUptake -
-      (vars.reforestationEffort / 100) * 1.6 -
-      (vars.grasslandCover / 100) * 1.1;
+      0.45;
 
     // 2. Nitrogen Cycle (Fertilizer + Clover + Livestock + Wetlands)
     const naturalFixation = 56 + (vars.legumeCoverCrops / 100) * 42;
@@ -1150,8 +1148,8 @@ export function simulateTimeSeries(
     );
     sedimentP = clamp(sedimentP + pRunoffFlux * 0.09 * stepYears, 380, 950);
 
-    const targetSnow = clamp(98 - Math.max(0, globalTempAnomaly) * 19, 8, 100);
-    snowpack = snowpack + (targetSnow - snowpack) * 0.25;
+    const targetSnow = clamp(98 - Math.max(0, globalTempAnomaly) * 22, 6, 100);
+    snowpack = snowpack + (targetSnow - snowpack) * 0.34;
 
     const rechargeBalance =
       (infiltrationFlux - 360) * 0.045 - (vars.groundwaterExtraction - 20) * 0.14;

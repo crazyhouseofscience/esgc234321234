@@ -1029,63 +1029,73 @@ export function getLiveSceneCaptionText(
   if (lang === 'en') {
     if (mod === 'carbon') {
       const parts: string[] = [];
-      if (v.fossilFuelEmissions >= 6) parts.push('Smokestack CO₂ haze');
-      if (v.deforestationRate >= 35) parts.push('Forest logged');
-      if (v.grasslandCover >= 60) parts.push('Prairie roots active');
-      if (m.oceanPH < 8.08) parts.push(`Ocean bleaching (pH ${m.oceanPH.toFixed(2)})`);
+      if (v.fossilFuelEmissions >= 3) parts.push(`Smog (${v.fossilFuelEmissions.toFixed(1)} GtC/yr)`);
+      if (v.deforestationRate >= 25) parts.push(`Logged ${v.deforestationRate}%`);
+      else if (v.reforestationEffort >= 60) parts.push(`Forest ${v.reforestationEffort}%`);
+      if (v.grasslandCover >= 50) parts.push(`Prairie ${v.grasslandCover}%`);
+      if (m.oceanPH < 8.12) parts.push(`Reef stress (pH ${m.oceanPH.toFixed(2)})`);
       return parts.length > 0 ? parts.join(' · ') : 'Healthy forest & ocean sink';
     }
     if (mod === 'nitrogen') {
       const parts: string[] = [];
-      parts.push(v.wetlandBuffer < 45 ? 'Wetland marshes drained' : 'Wetlands filtering NO₃⁻');
-      if (m.algalBloomIndex >= 28) parts.push('Estuary algal bloom');
-      if (v.syntheticFertilizer >= 90) parts.push('Soil nitrate leaching');
+      parts.push(v.legumeCoverCrops >= 45 ? `Clover N₂ (${v.legumeCoverCrops}%)` : 'Bare soil (low clover)');
+      parts.push(v.wetlandBuffer < 45 ? 'Marsh drained' : `Wetland ${v.wetlandBuffer}%`);
+      if (v.syntheticFertilizer >= 50 || v.livestockDensity >= 45) {
+        parts.push(`Leaching (${v.syntheticFertilizer} MtN)`);
+      }
+      if (m.algalBloomIndex >= 20) parts.push('Estuary bloom');
       return parts.join(' · ');
     }
     if (mod === 'phosphorus') {
       const parts: string[] = [];
-      if (v.phosphateMining >= 15) parts.push('Open-pit quarry active');
-      parts.push(v.erosionControl < 55 ? 'Hillside mud erosion' : 'Terrace buffers holding soil');
-      if (m.algalBloomIndex >= 28) parts.push('Delta algal bloom');
+      if (v.phosphateMining >= 8) parts.push(`Quarry (${v.phosphateMining} MtP)`);
+      parts.push(v.erosionControl < 55 ? 'Mud erosion' : `Grass buffers ${v.erosionControl}%`);
+      if (v.wastewaterPhosphates >= 30) parts.push(`Detergents ${v.wastewaterPhosphates}%`);
+      if (m.algalBloomIndex >= 20) parts.push('Delta bloom');
       return parts.join(' · ');
     }
     if (mod === 'water') {
-      return `Snowpack ${m.snowpackVolume.toFixed(0)}% · Aquifer ${m.groundwaterTable.toFixed(0)}%${
-        v.imperviousSurface >= 35 ? ' · Paved city runoff' : ''
+      return `Sun ${v.solarForcing >= 0 ? '+' : ''}${v.solarForcing.toFixed(1)}°C · Snow ${m.snowpackVolume.toFixed(0)}% · Aquifer ${m.groundwaterTable.toFixed(0)}%${
+        v.imperviousSurface >= 25 ? ` · City ${v.imperviousSurface}%` : ''
       }`;
     }
-    return `Temp ${m.globalTempAnomaly >= 0 ? '+' : ''}${m.globalTempAnomaly.toFixed(2)}°C · Snow ${m.snowpackVolume.toFixed(0)}% · DO ${m.dissolvedOxygen.toFixed(1)} mg/L`;
+    return `Temp ${m.globalTempAnomaly >= 0 ? '+' : ''}${m.globalTempAnomaly.toFixed(2)}°C · Snow ${m.snowpackVolume.toFixed(0)}% · Bloom ${m.algalBloomIndex.toFixed(0)} · DO ${m.dissolvedOxygen.toFixed(1)} mg/L`;
   }
 
   // Spanish live scene captions
   if (mod === 'carbon') {
     const parts: string[] = [];
-    if (v.fossilFuelEmissions >= 6) parts.push('Bruma de CO₂ industrial');
-    if (v.deforestationRate >= 35) parts.push('Bosque talado');
-    if (v.grasslandCover >= 60) parts.push('Raíces de pradera activas');
-    if (m.oceanPH < 8.08) parts.push(`Blanqueamiento marino (pH ${m.oceanPH.toFixed(2)})`);
+    if (v.fossilFuelEmissions >= 3) parts.push(`Humo (${v.fossilFuelEmissions.toFixed(1)} GtC/año)`);
+    if (v.deforestationRate >= 25) parts.push(`Tala ${v.deforestationRate}%`);
+    else if (v.reforestationEffort >= 60) parts.push(`Bosque ${v.reforestationEffort}%`);
+    if (v.grasslandCover >= 50) parts.push(`Pradera ${v.grasslandCover}%`);
+    if (m.oceanPH < 8.12) parts.push(`Estrés coralino (pH ${m.oceanPH.toFixed(2)})`);
     return parts.length > 0 ? parts.join(' · ') : 'Bosque y océano en equilibrio';
   }
   if (mod === 'nitrogen') {
     const parts: string[] = [];
-    parts.push(v.wetlandBuffer < 45 ? 'Humedales drenados' : 'Humedales filtrando NO₃⁻');
-    if (m.algalBloomIndex >= 28) parts.push('Floración algal en estuario');
-    if (v.syntheticFertilizer >= 90) parts.push('Lixiviación de nitrato');
+    parts.push(v.legumeCoverCrops >= 45 ? `Trébol N₂ (${v.legumeCoverCrops}%)` : 'Suelo sin trébol');
+    parts.push(v.wetlandBuffer < 45 ? 'Humedal drenado' : `Humedal ${v.wetlandBuffer}%`);
+    if (v.syntheticFertilizer >= 50 || v.livestockDensity >= 45) {
+      parts.push(`Lixiviación (${v.syntheticFertilizer} MtN)`);
+    }
+    if (m.algalBloomIndex >= 20) parts.push('Floración algal');
     return parts.join(' · ');
   }
   if (mod === 'phosphorus') {
     const parts: string[] = [];
-    if (v.phosphateMining >= 15) parts.push('Cantera a cielo abierto');
-    parts.push(v.erosionControl < 55 ? 'Erosión de lodo en ladera' : 'Terrazas reteniendo suelo');
-    if (m.algalBloomIndex >= 28) parts.push('Floración algal en delta');
+    if (v.phosphateMining >= 8) parts.push(`Cantera (${v.phosphateMining} MtP)`);
+    parts.push(v.erosionControl < 55 ? 'Erosión de lodo' : `Terrazas ${v.erosionControl}%`);
+    if (v.wastewaterPhosphates >= 30) parts.push(`Detergentes ${v.wastewaterPhosphates}%`);
+    if (m.algalBloomIndex >= 20) parts.push('Algas en delta');
     return parts.join(' · ');
   }
   if (mod === 'water') {
-    return `Nieve ${m.snowpackVolume.toFixed(0)}% · Acuífero ${m.groundwaterTable.toFixed(0)}%${
-      v.imperviousSurface >= 35 ? ' · Escorrentía urbana' : ''
+    return `Sol ${v.solarForcing >= 0 ? '+' : ''}${v.solarForcing.toFixed(1)}°C · Nieve ${m.snowpackVolume.toFixed(0)}% · Acuífero ${m.groundwaterTable.toFixed(0)}%${
+      v.imperviousSurface >= 25 ? ` · Ciudad ${v.imperviousSurface}%` : ''
     }`;
   }
-  return `Temp ${m.globalTempAnomaly >= 0 ? '+' : ''}${m.globalTempAnomaly.toFixed(2)}°C · Nieve ${m.snowpackVolume.toFixed(0)}% · O₂ ${m.dissolvedOxygen.toFixed(1)} mg/L`;
+  return `Temp ${m.globalTempAnomaly >= 0 ? '+' : ''}${m.globalTempAnomaly.toFixed(2)}°C · Nieve ${m.snowpackVolume.toFixed(0)}% · Algas ${m.algalBloomIndex.toFixed(0)} · O₂ ${m.dissolvedOxygen.toFixed(1)} mg/L`;
 }
 
 export function translateRateText(rateText: string, lang: Language): string {
